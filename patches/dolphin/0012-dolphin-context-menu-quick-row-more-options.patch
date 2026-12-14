@@ -5,15 +5,15 @@ Subject: [PATCH] Ro-ASD: context menus with a quick action row and More
  Options
 
 ---
- src/dolphincontextmenu.cpp | 302 ++++++++++++++++++++++++++++++-------
+ src/dolphincontextmenu.cpp | 307 ++++++++++++++++++++++++++++++-------
  src/dolphincontextmenu.h   |  10 +-
- 2 files changed, 253 insertions(+), 59 deletions(-)
+ 2 files changed, 258 insertions(+), 59 deletions(-)
 
 diff --git a/src/dolphincontextmenu.cpp b/src/dolphincontextmenu.cpp
-index b9b6edd..4032953 100644
+index 6ed783175..690e76dd6 100644
 --- a/src/dolphincontextmenu.cpp
 +++ b/src/dolphincontextmenu.cpp
-@@ -19,6 +19,7 @@
+@@ -20,6 +20,7 @@
  #include "views/dolphinview.h"
  
  #include <KActionCollection>
@@ -21,18 +21,19 @@ index b9b6edd..4032953 100644
  #include <KFileItemListProperties>
  #include <KHamburgerMenu>
  #include <KIO/EmptyTrashJob>
-@@ -28,12 +29,142 @@
+@@ -29,12 +30,143 @@
  #include <KJobWidgets>
  #include <KLocalizedString>
  #include <KNewFileMenu>
 +#include <KSharedConfig>
  #include <KStandardAction>
  
+ #include <QAction>
  #include <QApplication>
  #include <QClipboard>
 +#include <QHBoxLayout>
  #include <QKeyEvent>
- #include <QAction>
++#include <QAction>
 +#include <QPainter>
 +#include <QToolButton>
 +#include <QWidgetAction>
@@ -164,7 +165,7 @@ index b9b6edd..4032953 100644
  
  DolphinContextMenu::DolphinContextMenu(DolphinMainWindow *parent,
                                         const KFileItem &fileInfo,
-@@ -216,6 +347,9 @@ void DolphinContextMenu::addDirectoryItemContextMenu()
+@@ -230,6 +362,9 @@ void DolphinContextMenu::addDirectoryItemContextMenu()
      // Insert 'Open With' entries
      addOpenWithActions();
  
@@ -174,7 +175,7 @@ index b9b6edd..4032953 100644
      // set up 'Create New' menu
      QAction *newDirAction = m_mainWindow->actionCollection()->action(QStringLiteral("create_subdir"));
      QAction *newFileAction = m_mainWindow->actionCollection()->action(QStringLiteral("create_file"));
-@@ -236,8 +370,6 @@ void DolphinContextMenu::addDirectoryItemContextMenu()
+@@ -250,8 +385,6 @@ void DolphinContextMenu::addDirectoryItemContextMenu()
      menu->setTitle(i18nc("@title:menu Create new folder, file, link, etc.", "Create New"));
      menu->setIcon(QIcon::fromTheme(QStringLiteral("list-add")));
      addMenu(menu);
@@ -183,7 +184,7 @@ index b9b6edd..4032953 100644
  }
  
  void DolphinContextMenu::addOpenParentFolderActions()
-@@ -272,6 +404,28 @@ void DolphinContextMenu::addItemContextMenu()
+@@ -286,6 +419,28 @@ void DolphinContextMenu::addItemContextMenu()
      // be situations where there are no selected items.
      m_fileItemActions->setItemListProperties(selectedItemsProps);
  
@@ -212,7 +213,7 @@ index b9b6edd..4032953 100644
      if (m_selectedItems.count() == 1) {
          // single files
          if (m_fileInfo.isDir()) {
-@@ -311,8 +465,6 @@ void DolphinContextMenu::addItemContextMenu()
+@@ -325,8 +480,6 @@ void DolphinContextMenu::addItemContextMenu()
  
      insertDefaultItemActions(selectedItemsProps);
  
@@ -221,7 +222,7 @@ index b9b6edd..4032953 100644
      // insert 'Copy To' and 'Move To' sub menus
      if (ContextMenuSettings::showCopyMoveMenu()) {
          m_copyToMenu.setUrls(m_selectedItems.urlList());
-@@ -331,8 +483,12 @@ void DolphinContextMenu::addItemContextMenu()
+@@ -345,8 +498,12 @@ void DolphinContextMenu::addItemContextMenu()
          }
      }
  
@@ -236,7 +237,7 @@ index b9b6edd..4032953 100644
      QAction *propertiesAction = m_mainWindow->actionCollection()->action(QStringLiteral("properties"));
      addAction(propertiesAction);
  }
-@@ -341,6 +497,41 @@ void DolphinContextMenu::addViewportContextMenu()
+@@ -355,6 +512,41 @@ void DolphinContextMenu::addViewportContextMenu()
  {
      const KFileItemListProperties baseUrlProperties(KFileItemList() << baseFileItem());
      m_fileItemActions->setItemListProperties(baseUrlProperties);
@@ -278,7 +279,7 @@ index b9b6edd..4032953 100644
  
      // Set up and insert 'Create New' menu
      KNewFileMenu *newFileMenu = m_mainWindow->newFileMenu();
-@@ -348,37 +539,29 @@ void DolphinContextMenu::addViewportContextMenu()
+@@ -362,37 +554,29 @@ void DolphinContextMenu::addViewportContextMenu()
      newFileMenu->setWorkingDirectory(m_baseUrl);
      addMenu(newFileMenu->menu());
  
@@ -308,11 +309,7 @@ index b9b6edd..4032953 100644
 +        more->addAction(collection->action(QStringLiteral("add_to_places")));
      }
 -    addSeparator();
-+    // Terminal is passed again (as upstream does) so KFileItemActions keeps grouping the service
-+    // menus under "Actions" instead of spreading them over More Options.
-+    addAdditionalActions(baseUrlProperties, more, true);
-+    roAddMoreMenu(this, more);
- 
+-
 -    // Insert 'Sort By' and 'View Mode'
 -    if (ContextMenuSettings::showSortBy()) {
 -        addAction(m_mainWindow->actionCollection()->action(QStringLiteral("sort")));
@@ -325,7 +322,11 @@ index b9b6edd..4032953 100644
 -    }
 -
 -    addAdditionalActions(baseUrlProperties);
--
++    // Terminal is passed again (as upstream does) so KFileItemActions keeps grouping the service
++    // menus under "Actions" instead of spreading them over More Options.
++    addAdditionalActions(baseUrlProperties, more, true);
++    roAddMoreMenu(this, more);
+ 
 -    addSeparator();
 -
 -    QAction *propertiesAction = m_mainWindow->actionCollection()->action(QStringLiteral("properties"));
@@ -333,7 +334,7 @@ index b9b6edd..4032953 100644
      addAction(propertiesAction);
  }
  
-@@ -386,9 +569,10 @@ void DolphinContextMenu::insertDefaultItemActions(const KFileItemListProperties
+@@ -400,9 +584,10 @@ void DolphinContextMenu::insertDefaultItemActions(const KFileItemListProperties
  {
      const KActionCollection *collection = m_mainWindow->actionCollection();
  
@@ -347,7 +348,7 @@ index b9b6edd..4032953 100644
      if (ContextMenuSettings::showCopyLocation()) {
          QAction *copyPathAction = collection->action(QStringLiteral("copy_location"));
          copyPathAction->setEnabled(m_selectedItems.size() == 1);
-@@ -404,34 +588,39 @@ void DolphinContextMenu::insertDefaultItemActions(const KFileItemListProperties
+@@ -418,34 +603,39 @@ void DolphinContextMenu::insertDefaultItemActions(const KFileItemListProperties
          addAction(m_mainWindow->actionCollection()->action(QStringLiteral("duplicate")));
      }
  
@@ -401,7 +402,7 @@ index b9b6edd..4032953 100644
  }
  
  bool DolphinContextMenu::placeExists(const QUrl &url) const
-@@ -492,10 +681,10 @@ KFileItem DolphinContextMenu::baseFileItem()
+@@ -506,10 +696,10 @@ KFileItem DolphinContextMenu::baseFileItem()
      return *m_baseFileItem;
  }
  
@@ -414,7 +415,7 @@ index b9b6edd..4032953 100644
  
      // For a single file, hint in "Open with" menu that middle-clicking would open it in the secondary app,
      // and shift + middle-clicking would open it in the third associated app.
-@@ -528,22 +717,25 @@ void DolphinContextMenu::addOpenWithActions()
+@@ -542,22 +732,25 @@ void DolphinContextMenu::addOpenWithActions()
      }
  }
  
@@ -448,7 +449,7 @@ index b9b6edd..4032953 100644
  }
  
 diff --git a/src/dolphincontextmenu.h b/src/dolphincontextmenu.h
-index b357fdd..25f6ec9 100644
+index f9ae1a6f1..8b14e5f10 100644
 --- a/src/dolphincontextmenu.h
 +++ b/src/dolphincontextmenu.h
 @@ -73,6 +73,12 @@ private:

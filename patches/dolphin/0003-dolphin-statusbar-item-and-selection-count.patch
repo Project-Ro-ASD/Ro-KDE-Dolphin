@@ -4,23 +4,54 @@ Date: Thu, 1 Oct 2026 19:03:06 +0300
 Subject: [PATCH] Ro-ASD: show item and selection count in status bar
 
 ---
- src/dolphinviewcontainer.cpp |  8 +++-----
+ src/dolphinviewcontainer.cpp | 25 +++++--------------------
  src/views/dolphinview.cpp    | 13 +++++++++++++
- 2 files changed, 16 insertions(+), 5 deletions(-)
+ 2 files changed, 18 insertions(+), 20 deletions(-)
 
 diff --git a/src/dolphinviewcontainer.cpp b/src/dolphinviewcontainer.cpp
-index 968919b63..2b2e7c583 100644
+index 8ee4f21ee..50e7c34b1 100644
 --- a/src/dolphinviewcontainer.cpp
 +++ b/src/dolphinviewcontainer.cpp
-@@ -837,11 +837,9 @@ void DolphinViewContainer::slotItemsActivated(const KFileItemList &items)
+@@ -961,7 +961,7 @@ void DolphinViewContainer::slotItemsActivated(const KFileItemList &items)
+     fileItemActions.runPreferredApplications(items);
+ }
  
- void DolphinViewContainer::showItemInfo(const KFileItem &item)
+-static bool hasStatusBarInfoCached(const KFileItem &item)
++[[maybe_unused]] static bool hasStatusBarInfoCached(const KFileItem &item)
  {
+     const KIO::UDSEntry entry = item.entry();
+     if (!entry.contains(KIO::UDSEntry::UDS_FILE_TYPE) || !entry.contains(KIO::UDSEntry::UDS_ACCESS) || !entry.contains(KIO::UDSEntry::UDS_SIZE)) {
+@@ -970,7 +970,7 @@ static bool hasStatusBarInfoCached(const KFileItem &item)
+     return item.isDir() || entry.contains(KIO::UDSEntry::UDS_DISPLAY_TYPE) || item.isMimeTypeKnown();
+ }
+ 
+-static KFileItem itemWithStatResult(const KFileItem &item, const KIO::UDSEntry &statResult)
++[[maybe_unused]] static KFileItem itemWithStatResult(const KFileItem &item, const KIO::UDSEntry &statResult)
+ {
+     KIO::UDSEntry entry = item.entry();
+     const QList<uint> fields = statResult.fields();
+@@ -996,24 +996,9 @@ void DolphinViewContainer::showItemInfo(const KFileItem &item)
+         m_hoveredItemStatJob->kill();
+     }
+ 
 -    if (item.isNull()) {
 -        m_statusBar->setHoveredItemText(QString());
--    } else {
--        m_statusBar->setHoveredItemText(item.getStatusBarInfo());
+-        return;
 -    }
+-
+-    if (hasStatusBarInfoCached(item)) {
+-        m_statusBar->setHoveredItemText(item.getStatusBarInfo());
+-        return;
+-    }
+-
+-    m_hoveredItemStatJob = KIO::stat(item.url(), KIO::StatJob::SourceSide, KIO::StatDefaultDetails | KIO::StatMimeType, KIO::HideProgressInfo);
+-    connect(m_hoveredItemStatJob, &KJob::result, this, [this, item](KJob *job) {
+-        if (job->error()) {
+-            return;
+-        }
+-        const KFileItem statedItem = itemWithStatResult(item, static_cast<KIO::StatJob *>(job)->statResult());
+-        m_statusBar->setHoveredItemText(statedItem.getStatusBarInfo());
+-    });
 +    // Ro-ASD: keep the item/selection summary in the status bar while hovering items.
 +    Q_UNUSED(item)
 +    m_statusBar->setHoveredItemText(QString());
@@ -28,10 +59,10 @@ index 968919b63..2b2e7c583 100644
  
  void DolphinViewContainer::closeFilterBar()
 diff --git a/src/views/dolphinview.cpp b/src/views/dolphinview.cpp
-index b92e038e2..e46c15c65 100644
+index a034adf75..416faa286 100644
 --- a/src/views/dolphinview.cpp
 +++ b/src/views/dolphinview.cpp
-@@ -727,6 +727,19 @@ void DolphinView::requestStatusBarText()
+@@ -743,6 +743,19 @@ void DolphinView::requestStatusBarText()
          m_statJobForStatusBarText->kill();
      }
  
@@ -39,7 +70,7 @@ index b92e038e2..e46c15c65 100644
 +    // Strings live in the Ro-ASD translation domain "ro-kde-dolphin".
 +    {
 +        const int itemCount = m_model->count();
-+        const int selectedCount = m_container->controller()->selectionManager()->selectedItems().count();
++        const int selectedCount = activeSelectionManager()->selectedItems().count();
 +        QString summary = i18ndp("ro-kde-dolphin", "1 item", "%1 items", itemCount);
 +        if (selectedCount > 0) {
 +            summary = i18ndp("ro-kde-dolphin", "%2, 1 selected", "%2, %1 selected", selectedCount, summary);
@@ -48,7 +79,7 @@ index b92e038e2..e46c15c65 100644
 +        return;
 +    }
 +
-     if (m_container->controller()->selectionManager()->hasSelection()) {
+     if (activeSelectionManager()->hasSelection()) {
          int folderCount = 0;
          int fileCount = 0;
 -- 

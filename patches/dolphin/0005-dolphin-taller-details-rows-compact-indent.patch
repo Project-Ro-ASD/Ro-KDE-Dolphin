@@ -9,7 +9,7 @@ Subject: [PATCH] Ro-ASD: taller details rows with compact tree indentation
  2 files changed, 21 insertions(+), 9 deletions(-)
 
 diff --git a/src/kitemviews/kstandarditemlistwidget.cpp b/src/kitemviews/kstandarditemlistwidget.cpp
-index bbafa3afa..8e4cc8ef6 100644
+index 55a4ca308..63a9e5314 100644
 --- a/src/kitemviews/kstandarditemlistwidget.cpp
 +++ b/src/kitemviews/kstandarditemlistwidget.cpp
 @@ -31,6 +31,13 @@
@@ -26,7 +26,7 @@ index bbafa3afa..8e4cc8ef6 100644
  KStandardItemListWidgetInformant::KStandardItemListWidgetInformant()
      : KItemListWidgetInformant()
  {
-@@ -245,7 +252,10 @@ void KStandardItemListWidgetInformant::calculateDetailsLayoutItemSizeHints(QVect
+@@ -247,7 +254,10 @@ void KStandardItemListWidgetInformant::calculateDetailsLayoutItemSizeHints(QVect
                                                                             const KItemListView *view) const
  {
      const KItemListStyleOption &option = view->styleOption();
@@ -38,7 +38,7 @@ index bbafa3afa..8e4cc8ef6 100644
      logicalHeightHints.fill(std::make_pair(height, false));
      logicalWidthHint = -1.0;
  }
-@@ -1054,9 +1064,9 @@ void KStandardItemListWidget::updateExpansionArea()
+@@ -1067,9 +1077,9 @@ void KStandardItemListWidget::updateExpansionArea()
          if (expandedParentsCount >= 0) {
              const int widgetIconSize = styleOption().iconSize;
              const qreal widgetHeight = size().height();
@@ -51,7 +51,7 @@ index bbafa3afa..8e4cc8ef6 100644
              if (layoutDirection() == Qt::LeftToRight) {
                  const qreal leftPaddingWidth = m_highlightEntireRow ? leftPadding() : 0;
                  m_expansionArea = QRectF(leftPaddingWidth + x, y, widgetIconSize, widgetIconSize);
-@@ -1501,8 +1511,9 @@ void KStandardItemListWidget::updateDetailsLayoutTextCache()
+@@ -1516,8 +1526,9 @@ void KStandardItemListWidget::updateDetailsLayoutTextCache()
      const qreal columnWidthInc = columnPadding(option);
      qreal firstColumnInc = styleOption().iconSize;
      if (m_supportsItemExpanding) {
@@ -63,7 +63,7 @@ index bbafa3afa..8e4cc8ef6 100644
      } else {
          firstColumnInc += option.padding + (isLeftToRight ? leftPadding() : rightPadding());
      }
-@@ -1671,9 +1682,9 @@ void KStandardItemListWidget::drawPixmap(QPainter *painter, const QPixmap &pixma
+@@ -1686,9 +1697,9 @@ void KStandardItemListWidget::drawPixmap(QPainter *painter, const QPixmap &pixma
  
  void KStandardItemListWidget::drawSiblingsInformation(QPainter *painter)
  {
@@ -76,10 +76,10 @@ index bbafa3afa..8e4cc8ef6 100644
      bool isItemSibling = true;
  
 diff --git a/src/views/dolphinitemlistview.cpp b/src/views/dolphinitemlistview.cpp
-index 937733b9f..af33157f4 100644
+index fddec6294..0c16851a3 100644
 --- a/src/views/dolphinitemlistview.cpp
 +++ b/src/views/dolphinitemlistview.cpp
-@@ -244,7 +244,8 @@ void DolphinItemListView::updateGridSize()
+@@ -265,7 +265,8 @@ void DolphinItemListView::updateGridSize()
      }
      case KFileItemListView::DetailsLayout: {
          itemWidth = -1;

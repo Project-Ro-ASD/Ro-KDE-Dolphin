@@ -3,7 +3,7 @@ name: Release
 # Ro-Repo V2 producer release for the Ro-ASD Dolphin rebuild.
 # Based on Project-Ro-ASD/ro-Assist/.github/workflows/release.yml.
 # Tag vX.Y.Z = component version (VERSION). The RPM NEVRA follows Fedora's Dolphin
-# (packaging/fedora/baseline.json) with a .roasdN release tag, e.g. dolphin-26.08.1-1.roasd1.fc44.
+# (packaging/fedora/baseline.json) with a .roasdN release tag, e.g. dolphin-26.12.0-1.roasd1.fc44.
 
 "on":
   push:
@@ -173,6 +173,9 @@ jobs:
           rpm -q dolphin dolphin-libs
           [[ "$(rpm -q --qf '%{RELEASE}' dolphin)" == *.roasd*.fc44 ]]
           ldd -r /usr/bin/dolphin > /dev/null
+          # The Qt private API recorded in baseline.json is what scripts/fedora-watch.py compares against.
+          QT="$(python3 -c 'import json; print(json.load(open("packaging/fedora/baseline.json"))["qt_private_api"])')"
+          rpm -qp --requires release-rpms/dolphin-[0-9]*.x86_64.rpm | grep -xF "libQt6Gui.so.6(Qt_${QT}_PRIVATE_API)(64bit)" > /dev/null
           QT_QPA_PLATFORM=offscreen dolphin --version
           # Ro-ASD payload is present
           test -f /usr/share/kxmlgui5/dolphin/dolphinui.rc

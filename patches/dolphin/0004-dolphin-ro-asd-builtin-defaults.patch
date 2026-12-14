@@ -34,13 +34,13 @@ index 6e8f8e9d5..dc0321111 100644
          <entry name="UsePermissionsFormat" type="Enum">
              <label>Permissions style format</label>
 diff --git a/src/settings/dolphin_directoryviewpropertysettings.kcfg b/src/settings/dolphin_directoryviewpropertysettings.kcfg
-index 9719ba602..fbea15f64 100644
+index 146167709..809dd9482 100644
 --- a/src/settings/dolphin_directoryviewpropertysettings.kcfg
 +++ b/src/settings/dolphin_directoryviewpropertysettings.kcfg
 @@ -24,7 +24,8 @@
          <entry name="ViewMode" type="Int" >
              <label context="@label">View Mode</label>
-             <whatsthis context="@info:whatsthis">This option controls the style of the view. Currently supported values include icons (0), details (1) and column (2) views.</whatsthis>
+             <whatsthis context="@info:whatsthis">This option controls the style of the view. Currently supported values include icons (0), details (1), compact (2) and columns (3) views.</whatsthis>
 -            <default code="true">DolphinView::IconsView</default>
 +            <!-- Ro-ASD default: details view (upstream: DolphinView::IconsView) -->
 +            <default code="true">DolphinView::DetailsView</default>

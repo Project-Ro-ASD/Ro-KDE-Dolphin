@@ -9,7 +9,7 @@ Subject: [PATCH] Ro-ASD: larger icons and more spacing in the icon view
  2 files changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/src/settings/dolphin_iconsmodesettings.kcfg b/src/settings/dolphin_iconsmodesettings.kcfg
-index 7948af7..88a0e18 100644
+index 1dfa3e395..f747f31c4 100644
 --- a/src/settings/dolphin_iconsmodesettings.kcfg
 +++ b/src/settings/dolphin_iconsmodesettings.kcfg
 @@ -17,7 +17,8 @@
@@ -23,10 +23,10 @@ index 7948af7..88a0e18 100644
          <entry name="PreviewSize" type="Int">
              <label>Preview size</label>
 diff --git a/src/views/dolphinitemlistview.cpp b/src/views/dolphinitemlistview.cpp
-index af33157..b13f5ee 100644
+index 0c16851a3..d3401b0bb 100644
 --- a/src/views/dolphinitemlistview.cpp
 +++ b/src/views/dolphinitemlistview.cpp
-@@ -196,7 +196,8 @@ void DolphinItemListView::updateGridSize()
+@@ -216,7 +216,8 @@ void DolphinItemListView::updateGridSize()
      m_zoomLevel = ZoomLevelInfo::zoomLevelForIconSize(QSize(iconSize, iconSize));
      KItemListStyleOption option = styleOption();
  

@@ -1,8 +1,8 @@
 ## 0008-dolphin-icon-view-larger-icons-spacing
 
 - Upstream repository: https://invent.kde.org/system/dolphin.git
-- Upstream base tag/commit: v26.08.1 (da98e98d3e806c1ea57edc8e39988173a6dfdef7), applied after 0001-0007
-- Fedora 44 package version checked: dolphin-26.08.1-1.fc44
+- Upstream base tag/commit: v26.12.0 (809b7b544e35e2dc7d28598eb46cd37616de1ec5), applied after 0001-0007
+- Fedora 44 package version checked: dolphin-26.12.0-1.fc44
 - Affected upstream files:
   - src/views/dolphinitemlistview.cpp (inner padding 8 px for the icons layout, 2 px for others as upstream)
   - src/settings/dolphin_iconsmodesettings.kcfg (IconSize default 48, upstream 32)

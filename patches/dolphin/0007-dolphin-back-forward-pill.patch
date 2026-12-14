@@ -8,10 +8,10 @@ Subject: [PATCH] Ro-ASD: group back and forward buttons in one pill
  1 file changed, 91 insertions(+)
 
 diff --git a/src/dolphinmainwindow.cpp b/src/dolphinmainwindow.cpp
-index a29fe0df3..433d64727 100644
+index 3afac5b09..3279d287e 100644
 --- a/src/dolphinmainwindow.cpp
 +++ b/src/dolphinmainwindow.cpp
-@@ -91,6 +91,10 @@
+@@ -92,6 +92,10 @@
  #include <QStandardPaths>
  #include <QTimer>
  #include <QToolButton>
@@ -22,7 +22,7 @@ index a29fe0df3..433d64727 100644
  #include <QtConcurrentRun>
  #include <dolphindebug.h>
  
-@@ -111,6 +115,88 @@ const int CurrentDolphinVersion = 202;
+@@ -112,6 +116,88 @@ const int CurrentDolphinVersion = 202;
  const int MaxNumberOfNavigationentries = 12;
  // The maximum number of "Go to Tab" shortcuts
  const int MaxActivateTabShortcuts = 9;
@@ -111,7 +111,7 @@ index a29fe0df3..433d64727 100644
  }
  
  DolphinMainWindow::DolphinMainWindow()
-@@ -2157,6 +2243,11 @@ void DolphinMainWindow::setupActions()
+@@ -2201,6 +2287,11 @@ void DolphinMainWindow::setupActions()
      connect(middleClickEventFilter, &MiddleClickActionEventFilter::actionMiddleClicked, this, &DolphinMainWindow::slotBackForwardActionMiddleClicked);
      m_backAction->popupMenu()->installEventFilter(middleClickEventFilter);
      m_forwardAction->popupMenu()->installEventFilter(middleClickEventFilter);
