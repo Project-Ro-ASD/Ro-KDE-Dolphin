@@ -173,6 +173,9 @@ jobs:
           rpm -q dolphin dolphin-libs
           [[ "$(rpm -q --qf '%{RELEASE}' dolphin)" == *.roasd*.fc44 ]]
           ldd -r /usr/bin/dolphin > /dev/null
+          # The Qt private API recorded in baseline.json is what scripts/fedora-watch.py compares against.
+          QT="$(python3 -c 'import json; print(json.load(open("packaging/fedora/baseline.json"))["qt_private_api"])')"
+          rpm -qp --requires release-rpms/dolphin-[0-9]*.x86_64.rpm | grep -xF "libQt6Gui.so.6(Qt_${QT}_PRIVATE_API)(64bit)" > /dev/null
           QT_QPA_PLATFORM=offscreen dolphin --version
           # Ro-ASD payload is present
           test -f /usr/share/kxmlgui5/dolphin/dolphinui.rc

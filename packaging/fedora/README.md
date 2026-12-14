@@ -35,6 +35,15 @@
 Verified 2026-10-08: dolphin-26.08.1-1.roasd1.fc44 built, installed over Fedora's build and checked on a running system.
 Verified 2026-12-15: dolphin-26.12.0-1.roasd1.fc44 built in a fedora:44 container (Qt 6.11.3), installed and smoke-tested (offscreen `dolphin --version`, ldd, payload); not yet checked on a running desktop. Rollback on a test machine: `sudo dnf downgrade dolphin dolphin-libs`.
 
+## Watching Fedora
+
+`.github/workflows/fedora-watch.yml` runs `scripts/fedora-watch.py` every day in a Fedora 44 container and opens an issue (once per title) when Fedora 44 `updates` or `updates-testing` has:
+
+- a newer `dolphin` than `baseline.json` `fedora_nevr`: rebase (below). Ro-ASD repos mask Fedora's Dolphin, so Fedora's fixes reach users only through our rebuild, and `dolphin-plugins` cannot update past our version.
+- a `qt6-qtbase-gui` with a different `Qt_6.N_PRIVATE_API` than `baseline.json` `qt_private_api`: Dolphin links Qt's private API, so that Qt update is blocked until we rebuild. Rebuild against the new Qt (same baseline is fine), bump `RELEASE_TAG` in `apply-ro-asd-spec.py`, set `qt_private_api`, release. Acting while it is still in `updates-testing` avoids the block.
+
+The release workflow checks that the built `dolphin` requires exactly the `qt_private_api` recorded in `baseline.json`.
+
 ## Rebase onto a new Fedora Dolphin
 
 1. Replace `dolphin.spec.fedora` and `baseline.json` with the new Fedora build.

@@ -2,5 +2,6 @@
   "fedora_nevr": "dolphin-26.12.0-1.fc44",
   "source_repo": "Fedora 44 - updates (source)",
   "source0": "dolphin-26.12.0.tar.xz",
-  "source0_sha256": "9183717f72c2a937fead2a5819b5d6f400c38b1345e73fa389a456d20d586a16"
+  "source0_sha256": "9183717f72c2a937fead2a5819b5d6f400c38b1345e73fa389a456d20d586a16",
+  "qt_private_api": "6.11"
 }
