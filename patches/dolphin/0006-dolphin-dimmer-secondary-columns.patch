@@ -8,7 +8,7 @@ Subject: [PATCH] Ro-ASD: secondary columns use the theme's inactive text color
  1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/src/kitemviews/kstandarditemlistwidget.cpp b/src/kitemviews/kstandarditemlistwidget.cpp
-index 88ee1b72d..8daac0ea1 100644
+index 63a9e5314..549c5b6ee 100644
 --- a/src/kitemviews/kstandarditemlistwidget.cpp
 +++ b/src/kitemviews/kstandarditemlistwidget.cpp
 @@ -13,6 +13,7 @@
@@ -19,7 +19,7 @@ index 88ee1b72d..8daac0ea1 100644
  #include <KIconEffect>
  #include <KIconLoader>
  #include <KIconUtils>
-@@ -1580,7 +1581,10 @@ void KStandardItemListWidget::updateAdditionalInfoTextColor()
+@@ -1598,7 +1599,10 @@ void KStandardItemListWidget::updateAdditionalInfoTextColor()
          m_additionalInfoTextColor = styleOption().palette.color(normalTextColorRole());
          return;
      } else {

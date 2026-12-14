@@ -8,10 +8,10 @@ Subject: [PATCH] Ro-ASD: three points larger file names in the views
  1 file changed, 7 insertions(+)
 
 diff --git a/src/views/dolphinitemlistview.cpp b/src/views/dolphinitemlistview.cpp
-index b7da5cbab..f1598f9a2 100644
+index dd5a8db7c..a2d33a21d 100644
 --- a/src/views/dolphinitemlistview.cpp
 +++ b/src/views/dolphinitemlistview.cpp
-@@ -173,6 +173,13 @@ void DolphinItemListView::updateFont()
+@@ -193,6 +193,13 @@ void DolphinItemListView::updateFont()
      if (settings.useSystemFont()) {
          KItemListView::updateFont();
          option.font = font();

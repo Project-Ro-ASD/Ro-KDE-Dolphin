@@ -3,7 +3,7 @@ name: Release
 # Ro-Repo V2 producer release for the Ro-ASD Dolphin rebuild.
 # Based on Project-Ro-ASD/ro-Assist/.github/workflows/release.yml.
 # Tag vX.Y.Z = component version (VERSION). The RPM NEVRA follows Fedora's Dolphin
-# (packaging/fedora/baseline.json) with a .roasdN release tag, e.g. dolphin-26.08.1-1.roasd1.fc44.
+# (packaging/fedora/baseline.json) with a .roasdN release tag, e.g. dolphin-26.12.0-1.roasd1.fc44.
 
 "on":
   push:

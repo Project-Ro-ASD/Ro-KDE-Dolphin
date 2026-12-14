@@ -1,8 +1,8 @@
 ## 0001-dolphin-show-dash-for-disabled-folder-size
 
 - Upstream repository: https://invent.kde.org/system/dolphin.git
-- Upstream base tag/commit: v26.08.1 (da98e98d3e806c1ea57edc8e39988173a6dfdef7)
-- Fedora 44 package version checked: dolphin-26.08.1-1.fc44
+- Upstream base tag/commit: v26.12.0 (809b7b544e35e2dc7d28598eb46cd37616de1ec5)
+- Fedora 44 package version checked: dolphin-26.12.0-1.fc44
 - Affected upstream files:
   - src/kitemviews/kfileitemlistwidget.cpp
 - Layer: UI only. Changes the text shown in the size column; no KIO, file operation or admin logic is touched.

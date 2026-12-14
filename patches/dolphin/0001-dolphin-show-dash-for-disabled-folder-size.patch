@@ -8,10 +8,10 @@ Subject: [PATCH] Ro-ASD: show a dash for folder size when sizes are disabled
  1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/src/kitemviews/kfileitemlistwidget.cpp b/src/kitemviews/kfileitemlistwidget.cpp
-index ccb1819af..6c7c9d57e 100644
+index d2ef75dfd..bbd4a3a88 100644
 --- a/src/kitemviews/kfileitemlistwidget.cpp
 +++ b/src/kitemviews/kfileitemlistwidget.cpp
-@@ -65,7 +65,10 @@ QString KFileItemListWidgetInformant::roleText(const QByteArray &role, const QHa
+@@ -65,7 +65,10 @@ QString KFileItemListWidgetInformant::roleText(const QByteArray &role, const Sma
  
      if (role == "size") {
          if (values.value("isDir").toBool()) {

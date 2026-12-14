@@ -1,8 +1,8 @@
 ## 0012-dolphin-context-menu-quick-row-more-options
 
 - Upstream repository: https://invent.kde.org/system/dolphin.git
-- Upstream base tag/commit: v26.08.1 (da98e98d3e806c1ea57edc8e39988173a6dfdef7), applied after 0001-0011
-- Fedora 44 package version checked: dolphin-26.08.1-1.fc44
+- Upstream base tag/commit: v26.12.0 (809b7b544e35e2dc7d28598eb46cd37616de1ec5), applied after 0001-0011
+- Fedora 44 package version checked: dolphin-26.12.0-1.fc44
 - Affected upstream files:
   - src/dolphincontextmenu.cpp (item and viewport context menus; trash menus unchanged)
   - src/dolphincontextmenu.h (two helpers take a target menu; one new private helper)
@@ -16,3 +16,4 @@
 - Upstreamable: no, design-specific.
 - Verification: patch series applies to v26.08.1; build and menus checked with the release workflow dry run and on Fedora 44.
 - Upgrade risk: medium. dolphincontextmenu.cpp changes often upstream; re-check addItemContextMenu, addViewportContextMenu, insertDefaultItemActions and addAdditionalActions on every rebase.
+- Rebase 2026-12-15 (v26.08.1 → v26.12.0): only the include block context changed in src/dolphincontextmenu.cpp; the patch body is unchanged.

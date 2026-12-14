@@ -2,7 +2,7 @@
 
 Name:           dolphin
 Summary:        KDE File Manager
-Version:        26.08.1
+Version:        26.12.0
 Release:        1%{?dist}
 
 License:        BSD-2-Clause AND BSD-3-Clause AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-3.0-only AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only)
@@ -166,6 +166,30 @@ xvfb-run -a bash -c "%ctest" || :
 
 
 %changelog
+* Wed Dec 09 2026 Steve Cossette <farchord@gmail.com> - 26.12.0-1
+- 26.12.0
+
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
+* Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
+- 26.08.3
+
+* Tue Oct 20 2026 Than Ngo <than@redhat.com> - 26.08.1-2
+- Fix rhbz#2553643 - CVE-2026-110236 Arbitrary command execution via crafted folder name
+
+* Fri Oct 23 2026 Jan Grulich <jgrulich@redhat.com> - 26.08.2-3
+- Rebuild (qt6)
+
+* Fri Oct 16 2026 Than Ngo <than@redhat.com> - 26.08.2-2
+- Fix rhbz#2553643 - CVE-2026-110236 dolphin: dolphin: Arbitrary command execution via crafted folder name
+
+* Thu Oct 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.2-1
+- 26.08.2
+
 * Wed Sep 09 2026 Steve Cossette <farchord@gmail.com> - 26.08.1-1
 - 26.08.1
 

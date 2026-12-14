@@ -1,8 +1,8 @@
 ## 0007-dolphin-back-forward-pill
 
 - Upstream repository: https://invent.kde.org/system/dolphin.git
-- Upstream base tag/commit: v26.08.1 (da98e98d3e806c1ea57edc8e39988173a6dfdef7), applied after 0001-0006
-- Fedora 44 package version checked: dolphin-26.08.1-1.fc44
+- Upstream base tag/commit: v26.12.0 (809b7b544e35e2dc7d28598eb46cd37616de1ec5), applied after 0001-0006
+- Fedora 44 package version checked: dolphin-26.12.0-1.fc44
 - Affected upstream files:
   - src/dolphinmainwindow.cpp (new toolbar action ro_go_back_forward)
 - Layer: UI only. Adds a QWidgetAction that shows the existing go_back/go_forward actions as two tool buttons on one rounded background. Navigation logic, shortcuts and history menus are the upstream actions; nothing else changes.
