@@ -45,6 +45,34 @@ for f in sorted(pathlib.Path(sys.argv[1]).glob("*.kcfg")):
 print("ok")
 PY
 
+echo "== application name (patch 0013)"
+python3 - "$WORK/dolphin/src" <<'PY2'
+import re, sys, pathlib
+import xml.etree.ElementTree as ET
+src = pathlib.Path(sys.argv[1])
+desktop = (src / "org.kde.dolphin.desktop").read_text(encoding="utf-8")
+names = dict(re.findall(r"^(Name(?:\[[^\]]+\])?)=(.*)$", desktop, re.M))
+assert names == {"Name": "Files", "Name[tr]": "Dosyalar"}, names
+keywords = re.findall(r"^Keywords(?:\[[^\]]+\])?=(.*)$", desktop, re.M)
+assert keywords and all("Dolphin" in k.split(";") for k in keywords), "Dolphin missing from Keywords"
+assert re.search(r"^Exec=dolphin %u$", desktop, re.M), "Exec changed"
+assert re.search(r"^X-DBUS-ServiceName=org.kde.dolphin$", desktop, re.M), "D-Bus name changed"
+root = ET.parse(src / "org.kde.dolphin.appdata.xml").getroot()
+assert root.findtext("id") == "org.kde.dolphin.desktop", root.findtext("id")
+lang = "{http://www.w3.org/XML/1998/namespace}lang"
+appnames = {n.get(lang, ""): n.text for n in root.findall("name")}
+assert appnames == {"": "Files", "tr": "Dosyalar"}, appnames
+main = (src / "main.cpp").read_text(encoding="utf-8")
+assert 'i18nd("ro-kde-dolphin", "Files")' in main, "KAboutData display name not patched"
+print("ok Files / Dosyalar,", len(keywords), "Keywords lines with Dolphin")
+PY2
+if command -v desktop-file-validate >/dev/null; then
+  desktop-file-validate "$WORK/dolphin/src/org.kde.dolphin.desktop" && echo "ok desktop-file-validate"
+fi
+if command -v appstreamcli >/dev/null; then
+  appstreamcli validate --no-net "$WORK/dolphin/src/org.kde.dolphin.appdata.xml"
+fi
+
 echo "== toolbar override"
 python3 - <<'PY'
 import xml.dom.minidom
@@ -56,6 +84,7 @@ PY
 
 echo "== translations"
 msgfmt --check -o /dev/null overrides/translations/ro-kde-dolphin.po
+grep -q '^msgid "Files"$' overrides/translations/ro-kde-dolphin.po || { echo "Files missing from ro-kde-dolphin.po" >&2; exit 1; }
 echo "ok"
 
 echo

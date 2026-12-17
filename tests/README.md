@@ -6,7 +6,7 @@
 
 - clones upstream Dolphin at `base_tag` from `.roasd/upstreams.json`
 - applies every `patches/dolphin/*.patch` in order and stops at the first one that does not apply
-- checks the patched kcfg files, the toolbar override and the translation catalog
+- checks the patched kcfg files, the application name (desktop entry, AppStream, KAboutData; desktop-file-validate and appstreamcli when installed), the toolbar override and the translation catalog
 
 When Fedora moves to a new Dolphin version: update `base_tag`, run this script, and refresh any patch that fails before rebuilding the package.
 

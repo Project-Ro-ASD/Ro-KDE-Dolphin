@@ -63,3 +63,7 @@ msgstr "Çöpe taşı"
 #. Context menu quick button, keep short (patch 0012)
 msgid "Delete"
 msgstr "Sil"
+
+#. Application display name (KAboutData): window title suffix, About and Quit (patch 0013)
+msgid "Files"
+msgstr "Dosyalar"
